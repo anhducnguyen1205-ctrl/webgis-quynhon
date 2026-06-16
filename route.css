@@ -1,0 +1,127 @@
+const searchInput =
+document.getElementById("search-input");
+
+const suggestions =
+document.getElementById("suggestions");
+
+
+searchInput.addEventListener(
+"keyup",
+async ()=>{
+
+    let keyword = searchInput.value;
+
+    if(keyword.length===0){
+
+        suggestions.innerHTML="";
+
+        return;
+    }
+
+
+    try{
+
+        let response =
+        await fetch(
+
+            `${BASE_URL}/search?q=${keyword}`
+
+        );
+
+
+        let data =
+        await response.json();
+
+
+        renderSuggestions(data);
+
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+});
+function renderSuggestions(data){
+
+    suggestions.innerHTML="";
+
+
+    data.forEach(place=>{
+
+
+        let div =
+        document.createElement("div");
+
+
+        div.className =
+        "suggestion-item";
+
+
+        div.innerHTML=
+
+        `
+        <b>
+
+            ${place.name}
+
+        </b>
+
+        <br>
+
+        ${place.category}
+
+        `;
+
+
+        div.onclick=()=>{
+
+            zoomToPlace(place);
+
+        };
+
+
+        suggestions.appendChild(div);
+
+    });
+
+}
+function zoomToPlace(place){
+
+    map.setView(
+
+        [place.lat,place.lon],
+
+        16
+
+    );
+
+
+    if(currentMarker){
+
+        map.removeLayer(
+            currentMarker
+        );
+
+    }
+
+
+    currentMarker =
+    L.marker(
+
+        [place.lat,place.lon]
+
+    ).addTo(map);
+
+
+    currentMarker.bindPopup(
+
+        createPopup(place)
+
+    ).openPopup();
+
+
+}

@@ -1,0 +1,27 @@
+// Biến map toàn cục
+const map = L.map('map').setView([13.77, 109.22], 12);
+
+// OpenStreetMap
+L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+    }
+).addTo(map);
+
+
+// Marker hiện tại
+let currentMarker = null;
+
+
+// Marker điểm đầu
+let startMarker = null;
+
+
+// Marker điểm cuối
+let endMarker = null;
+
+
+// Layer tuyến đường
+let routeLayer = null;

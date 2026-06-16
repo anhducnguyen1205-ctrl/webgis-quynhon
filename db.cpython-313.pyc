@@ -1,0 +1,36 @@
+from database.db import conn
+
+def search_place(keyword):
+
+    cur = conn.cursor()
+
+    sql = """
+    SELECT
+        id,
+        name,
+        category,
+        address,
+        ST_X(geom),
+        ST_Y(geom)
+    FROM points_quynhon
+    WHERE LOWER(name)
+    LIKE LOWER(%s)
+    """
+
+    cur.execute(sql,(f"%{keyword}%",))
+
+    rows = cur.fetchall()
+
+    result = []
+
+    for r in rows:
+        result.append({
+            "id": r[0],
+            "name": r[1],
+            "category": r[2],
+            "address": r[3],
+            "lon": r[4],
+            "lat": r[5]
+        })
+
+    return result
